@@ -7,9 +7,8 @@ Basic functions for various uses throughout ViroConstrictor
 import argparse
 import glob
 import os
-import shutil
-
 import readline
+import shutil
 
 
 class MyHelpFormatter(argparse.RawTextHelpFormatter):
@@ -22,7 +21,7 @@ class MyHelpFormatter(argparse.RawTextHelpFormatter):
     def __init__(self, prog):
         terminal_width = shutil.get_terminal_size().columns
         os.environ["COLUMNS"] = str(terminal_width)
-        max_help_position = min(max(24, terminal_width // 2), 80)
+        max_help_position = min(max(24, terminal_width // 2), 100)
         super().__init__(prog, max_help_position=max_help_position)
 
     def _get_help_string(self, action):
@@ -34,6 +33,19 @@ class MyHelpFormatter(argparse.RawTextHelpFormatter):
         ):
             help_text += " (default: " + str(action.default) + ")"
         return help_text
+
+
+class files:
+    """
+    define basic paths for static files or directories
+    """
+
+    localdir = os.path.dirname(os.path.realpath(__file__))
+    datadir = os.path.join(localdir, "data")
+    refsets = os.path.join(datadir, "reference")
+    ref_seq = os.path.join(refsets, "sequence")
+    ref_gff = os.path.join(refsets, "feature")
+
 
 
 class color:
