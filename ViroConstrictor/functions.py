@@ -47,7 +47,6 @@ class files:
     ref_gff = os.path.join(refsets, "feature")
 
 
-
 class color:
     """
     define basic colors to use in the terminal

@@ -6,9 +6,9 @@ import multiprocessing
 from .functions import MyHelpFormatter, files
 from .version import __version__
 
+
 def get_args(given_args=None, parser=None):
-    
-    
+
     if given_args == None or parser == None:
         raise TypeError(
             "get_args() requires both a parser and a list of arguments to parse"
@@ -180,6 +180,7 @@ def GetRefSets():
                     refs[x][y].append(os.path.splitext(z)[0].split("_")[1])
     return refs
 
+
 def valid_args(given_args=None):
     parser = argparse.ArgumentParser(
         prog="ViroConstrictor",
@@ -198,13 +199,19 @@ def valid_args(given_args=None):
         parsed_flags = get_args(given_args, parser)
 
     print(parsed_flags)
-    
+
     refs = GetRefSets()
-    
-    #supported_refs = [item.lower() for sublist in [k.split('_') for k in refs.keys()] for item in sublist]
-    #print(supported_refs)
-    
-    if any(x in parsed_flags.viral_target.lower() for x in [item.lower() for sublist in [k.split('_') for k in refs.keys()] for item in sublist]):
+
+    if any(
+        x in parsed_flags.viral_target.lower()
+        for x in [
+            item.lower()
+            for sublist in [k.split("_") for k in refs.keys()]
+            for item in sublist
+        ]
+    ):
         print("Found a match")
-    
+    else:
+        print("No match found")
+
     return parsed_flags
