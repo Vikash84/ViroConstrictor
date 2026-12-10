@@ -1,57 +1,84 @@
 # Installation
 
-ViroConstrictor is only available on Linux (or Linux-based) operating systems. MacOS may also work but is not tested.
-ViroConstrictor will *not work* on Windows.  
+ViroConstrictor is available only on Linux (or Linux-based) operating systems. MacOS may also work, but it has not been tested. ViroConstrictor will *not work* on Windows.  
 
-***Download and installation instructions through Conda will be made available as soon as possible.***  
-Until then, please perform manual installation as described on this page below.
+---
 
-## Download
+## Prerequisites
 
-Use the following command to download the <u>**latest**</u> release of ViroConstrictor and move to the newly downloaded `ViroConstrictor/` directory:
+ViroConstrictor requires the following software to be installed on your system:
+
+- [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) or [Mamba](https://mamba.readthedocs.io/en/latest/installation.html)
+- [Apptainer](https://apptainer.org/) (optional but recommended)
+
+---
+
+## Installation with Conda
+
+ViroConstrictor releases are published on Bioconda to allow for easy installation.
 
 ```bash
-git clone https://github.com/RIVM-bioinformatics/ViroConstrictor.git; cd ViroConstrictor
+# Recommended: Install with Mamba (faster)
+mamba install -c conda-forge -c bioconda viroconstrictor
+```
+```bash
+# Alternative: Install with Conda
+conda install -c conda-forge -c bioconda viroconstrictor
 ```
 
-!!! tip  
-    If you want to download a <u>**specific version**</u> of ViroConstrictor then please use the following command below where you replace `{VERSION}` with the version that you want.
+Installation through Mamba/Conda is the recommended method for installing ViroConstrictor.
+
+!!! tip "Use a Dedicated Conda Environment for ViroConstrictor"
+    It is recommended to install and use ViroConstrictor in a dedicated Conda environment. This will help ensure that there are no conflicting dependencies.
+
+    You can create a dedicated environment and install ViroConstrictor in it using a single command with either Mamba or Conda.
+
+    The following command will use **Mamba** to create a new environment named `viroconstrictor` with ViroConstrictor installed:
+    ```bash
+    mamba create --name viroconstrictor -c conda-forge -c bioconda viroconstrictor
+    mamba activate viroconstrictor
+    ```
+
+    You can replace "mamba" with "conda" in the command above if you prefer to use Conda or if Mamba is not installed on your system.
+
+### Why Apptainer is Recommended
+
+Apptainer (formerly Singularity) runs bioinformatics tools in containers, which helps avoid software conflicts between different tool versions. ViroConstrictor can use its pre-built containers for its analysis tools when Apptainer is available. This reduces the need to install individual tools on your system.
+
+---
+
+## Download and installation from source
+
+First, clone the repository and make sure you're on the latest released version of ViroConstrictor:
+
+??? info inline end "Download a specific version"
+    If you want to download a <u>specific version</u> of ViroConstrictor, use the following command, replacing `{VERSION}` with your desired version.
 
     ```bash
-    git clone --depth 1 -b {VERSION} https://github.com/RIVM-bioinformatics/ViroConstrictor.git; cd ViroConstrictor
+    git clone -b {VERSION} --depth 1 https://github.com/RIVM-bioinformatics/ViroConstrictor.git; cd ViroConstrictor
     ```
 
-## Installation
+```bash
+# Clone the repository from GitHub and switch to the latest released version
+git clone https://github.com/RIVM-bioinformatics/ViroConstrictor.git; cd ViroConstrictor; git checkout tags/$(git tag --sort=committerdate | tail -1) >> /dev/null
+```
 
-**Before you install ViroConstrictor, make sure [Conda](https://docs.conda.io/projects/conda/en/latest/index.html) is installed on your system and functioning properly!**
 
-1. Create the required conda-environment and install the necessary dependencies.  
-    Copy and paste the code-snippet below to create the new conda-environment and directly activate it.  
+!!! tip "Create a New Conda Environment Before Continuing"
+    Use the following command to create and activate a new Conda environment named `ViroConstrictor` based on the environment recipe provided in the GitHub repository:
+
     ```bash
-    conda create --name ViroConstrictor -c conda-forge mamba python=3.7; 
-    conda activate ViroConstrictor; mamba env update -f mamba-env.yaml
+    conda env create -f env.yml; conda activate ViroConstrictor
     ```
+    The "ViroConstrictor" Conda environment should now be active
 
-    ??? info "Click here if that code-snippet did not work for you"
-        if you get errors from Conda, you can also try the following command(s):
-        ```bash
-        conda env create -f env.yml && conda activate ViroConstrictor
-        ```
-    The "ViroConstrictor" environment should now be active  
+Once you have downloaded the ViroConstrictor repository and created a Conda environment to work in, install the package with pip:
 
-2. You can now actually install ViroConstrictor on your system with:  
-    ```
-    pip install .
-    ```
+```bash
+# Install the downloaded package with pip
+pip install .
+```
 
-    ??? info "Click here if that command did not work for you"
-        If you get errors from `pip`, you can also try the following command: 
-        ```bash
-        python setup.py install
-        ```
-
-**ViroConstrictor is now installed!**  
-You can start ViroConstrictor from anywhere on your system as long as the ViroConstrictor conda-environment is active.  
-You can also use the ViroConstrictor pipeline in a different conda-environment as long as the software dependencies match.
-
-You can verify if ViroConstrictor was properly installed by typing `viroconstrictor -v`, which should return the installed version. Or by typing `viroconstrictor -h` which should return the help document.
+---
+## Verify the installation
+You can verify if the installation was successful by typing `viroconstrictor --version` on the command line; this should display the installed ViroConstrictor version.

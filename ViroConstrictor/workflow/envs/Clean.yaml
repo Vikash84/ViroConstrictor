@@ -1,27 +1,20 @@
 name: QC_and_cleanup
 channels:
-  - bioconda
   - conda-forge
-  - intel
-  - anaconda
-  - defaults
+  - bioconda
+  - nodefaults
 dependencies:
-  - python=3.7
-  - libffi==3.3
-  - pysam==0.16.0.1
-  - pysamstats==1.1.2
-  - parmap==1.5.2
-  - tqdm>=4.59.0
-  - pandas>=1.2.3
-  - minimap2==2.17
-  - mappy==2.17
-  - samtools==1.11
-  - biopython==1.78
-  - bedtools==2.29.2
-  - openjdk==11.0.8
-  - fastqc==0.11.8
-  - fastp==0.20.1
-  - multiqc==1.9
-  - pip
-  - pip:
-    - git+https://github.com/RIVM-bioinformatics/AmpliGone.git
+  - conda-forge::python=3.12
+  - conda-forge::pandas=2.2
+  - conda-forge::openjdk=11.0.23
+  - conda-forge::biopython==1.84
+  - conda-forge::procps-ng==4.0.4
+
+  - bioconda::fastp==1.0.1
+  - bioconda::mappy==2.28
+  - bioconda::fastqc==0.12.1
+  - bioconda::multiqc==1.32
+  - bioconda::samtools==1.21
+  - bioconda::bedtools==2.31.1
+  - bioconda::minimap2==2.28
+  - bioconda::ampligone==2.0.2

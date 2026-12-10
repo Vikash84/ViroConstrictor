@@ -4,19 +4,42 @@ repo_url: https://github.com/RIVM-bioinformatics/ViroConstrictor
 copyright: Copyright © 2021 RIVM
 edit_uri: ""
 
+# Navigation menu
+nav:
+  - Home: index.md
+  - Getting started:
+    - Download & installation: installation.md
+    - Configuration: configuration.md
+    - Quickstart: quickstart.md
+  - Usage: 
+    - Manual: manual.md
+    - Formatting inputs: input-formatting.md
+    - Analysis types:
+      - Single-target-analysis: single-target-analysis.md
+      - Multi-target-analysis: multi-target-analysis.md
+      - Multi-reference-analysis: multi-reference-analysis.md
+    - Working with analysis presets: presets.md
+    - Explanation of amplicon types: amplicons.md
+  - Architecture:
+    - Architecture overview: architecture.md
+    - Software dependencies: dependencies.md
+  - Changelog: changelog.md
+
+# Basic config theming config settings
 theme:
   name: material
   language: en
   icon:
     logo: material/dna
 
-# standard config settings
+# Config settings directly related to the theme itself
   features:
       - navigation.tabs
       - navigation.tabs.sticky
       - navigation.instant
-      - toc.integrate
+      #- toc.integrate
       - navigation.top
+      - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -39,12 +62,7 @@ theme:
       - search
       - awesome-pages
 
-nav:
-  - Home: index.md
-  - Installation: installation.md
-  - User guide: user-guide.md
-
-# extensions
+# Markdown extensions used by the material-theme
 markdown_extensions:
     - meta
     - markdown.extensions.admonition
@@ -63,8 +81,8 @@ markdown_extensions:
     - pymdownx.critic
     - pymdownx.details
     - pymdownx.emoji:
-        emoji_index: !!python/name:materialx.emoji.twemoji
-        emoji_generator: !!python/name:materialx.emoji.to_svg
+        emoji_index: !!python/name:material.extensions.emoji.twemoji
+        emoji_generator: !!python/name:material.extensions.emoji.to_svg
     # - pymdownx.highlight:
     #     linenums_style: pymdownx-inline
     - pymdownx.inlinehilite
@@ -78,12 +96,18 @@ markdown_extensions:
     - pymdownx.smartsymbols
     - pymdownx.snippets:
         check_paths: true
-    - pymdownx.superfences
+    - pymdownx.superfences:
+        custom_fences:
+          - name: mermaid
+            class: mermaid
+            format: !!python/name:pymdownx.superfences.fence_code_format
     - pymdownx.tabbed
     - pymdownx.tasklist:
         custom_checkbox: true
     - pymdownx.tilde
 
+
+# version provider integrated with Material theme
 extra:
   version:
     provider: mike
